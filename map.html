@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Live Location</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="header">
+Live GPS Location
+</div>
+
+<div id="map" style="height:80vh;"></div>
+
+<script>
+
+function initMap(lat, lon){
+
+var map = new google.maps.Map(document.getElementById("map"),{
+zoom:15,
+center:{lat:lat,lng:lon}
+})
+
+new google.maps.Marker({
+position:{lat:lat,lng:lon},
+map:map,
+title:"Your Location"
+})
+
+}
+
+if(navigator.geolocation){
+
+navigator.geolocation.getCurrentPosition(function(position){
+
+var lat=position.coords.latitude
+var lon=position.coords.longitude
+
+initMap(lat,lon)
+
+})
+
+}
+
+</script>
+
+<script src="https://maps.googleapis.com/maps/api/js"></script>
+
+</body>
+</html>

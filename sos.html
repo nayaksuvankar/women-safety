@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>SOS Alert</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="header">
+Emergency SOS
+</div>
+
+<div class="container">
+
+<button class="sos-btn" onclick="sendSOS()">🚨</button>
+
+<p>Sending alert to trusted contacts</p>
+
+</div>
+
+<script>
+
+function sendSOS(){
+
+navigator.geolocation.getCurrentPosition(function(position){
+
+var lat=position.coords.latitude
+var lon=position.coords.longitude
+
+alert("SOS Sent!\nLocation:\n"+lat+","+lon)
+
+})
+
+}
+
+</script>
+
+</body>
+</html>
